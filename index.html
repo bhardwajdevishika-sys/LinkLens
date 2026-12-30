@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="dark light">
+  <title>LinkLens — Look before you click</title>
+  <style>:root{color-scheme:dark;--bg:#0c111d;--surface:#121a2a;--surface-2:#171f31;--nav:#0e1421;--border:#263449;--text:#edf2fb;--muted:#a3b0c5;--faint:#72819a;--accent:#81dfc6;--accent-dark:#0d2c29;--accent-text:#102a27;--low:#82d9b9;--review:#ebca7e;--elevated:#efa67b;--high:#f58ba0;--shadow:0 12px 32px #02071135;--risk:var(--low);--score:0%}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6f9;--surface:#fff;--surface-2:#f5f7fa;--nav:#fff;--border:#d7e0e7;--text:#17243a;--muted:#53667d;--faint:#67788e;--accent:#1b846f;--accent-dark:#e1f3ed;--accent-text:#fff;--low:#188365;--review:#966900;--elevated:#b15d2d;--high:#bf4565;--shadow:0 12px 35px #29445c0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.55}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button,input,a{outline-offset:4px}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.13;font-weight:720;letter-spacing:-.055em}h1 span{color:var(--accent)}h2{font-size:1.13rem;font-weight:650;letter-spacing:-.025em;line-height:1.25}h3{font-size:1rem;font-weight:650}p{color:var(--muted)}.skip-link{position:fixed;left:1rem;top:-5rem;background:var(--accent);color:var(--accent-text);padding:.7rem;z-index:30}.skip-link:focus{top:1rem}.app{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}.sidebar{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;border-right:1px solid var(--border);background:var(--nav);padding:29px 17px 18px}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 34px}.brand strong{font-size:23px;line-height:1.1;letter-spacing:-.055em;display:block}.brand strong span{color:var(--accent)}.brand small{font-size:11px;color:var(--muted)}.brand-mark{width:41px;height:41px;border-radius:12px;display:grid;place-items:center;background:var(--accent-dark);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)}.brand-mark span{border:2px solid var(--accent);width:17px;height:17px;border-radius:50%;position:relative}.brand-mark span:after{content:"";position:absolute;width:9px;height:2px;background:var(--accent);transform:rotate(47deg);right:-7px;bottom:-3px;border-radius:8px}.nav{display:flex;flex-direction:column;gap:5px}.nav-link{border:1px solid transparent;text-align:left;border-radius:10px;background:none;color:var(--muted);padding:12px 11px;display:flex;gap:12px;align-items:center;font-weight:550;transition:background .18s,border .18s,color .18s}.nav-link:hover{background:var(--surface-2);color:var(--text)}.nav-link.active{background:var(--accent-dark);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 20%,transparent)}.nav-symbol{display:inline-grid;width:23px;place-items:center;font-size:21px;line-height:1}.nav-count{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--surface);color:var(--muted)}.side-bottom{margin-top:auto}.privacy-note{display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 11px}.privacy-note strong{font-size:12px}.privacy-note p{font-size:11px;margin-top:4px}.status-dot{display:inline-block;min-width:7px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent);margin-top:6px}.version{font-size:11px;color:var(--faint);margin:14px 8px 0}.main{min-width:0;max-width:1450px;width:100%;margin:auto;padding:0 38px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:14px}.crumb{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}.crumb b{color:var(--text);font-weight:600}.crumb span{color:var(--faint)}.top-actions{display:flex;align-items:center;gap:12px}.local-indicator{display:flex;gap:9px;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap}.local-indicator .status-dot{margin-top:0;box-shadow:none}.icon-button{width:37px;height:37px;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface);font-size:20px;line-height:1;display:grid;place-items:center}.icon-button:hover{border-color:var(--accent)}.view{padding:34px 0 25px}.page-head{display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;min-height:131px;margin-bottom:30px}.page-head.compact{min-height:110px}.eyebrow{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.13em;margin-bottom:10px}.page-head p:last-child{font-size:15px;margin-top:12px;max-width:620px}.head-decoration{width:114px;height:105px;position:relative;flex-shrink:0;opacity:.8;display:grid;place-items:center;isolation:isolate}.orbit{position:absolute;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);width:110px;height:58px;border-radius:50%;transform:rotate(24deg)}.orbit-two{transform:rotate(-45deg);width:98px;height:55px;border-style:dashed}.orbit-one:after,.orbit-two:after{content:"";position:absolute;height:6px;width:6px;border-radius:50%;background:var(--accent);top:6px;left:15px;box-shadow:0 0 9px var(--accent)}.orb-core{width:39px;height:39px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 72%,transparent),transparent 72%);border:1px solid var(--accent);box-shadow:0 0 25px color-mix(in srgb,var(--accent) 25%,transparent)}.card{background:var(--surface);border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);min-width:0}.scanner-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:stretch}.input-card,.result-card{padding:24px}.card-heading{display:flex;align-items:center;gap:12px;margin-bottom:23px}.card-heading p,.findings-head p{font-size:12px;margin-top:5px}.section-icon{display:grid;place-items:center;width:41px;height:41px;background:var(--accent-dark);border-radius:12px;color:var(--accent);font-size:27px}.input-card label{font-weight:600;font-size:12px;display:block;margin-bottom:7px}.input-wrap{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0 12px;min-height:48px}.input-wrap:focus-within{outline:2px solid var(--accent);outline-offset:2px}.input-wrap>span{color:var(--faint);font-size:19px}.input-wrap input{min-width:0;flex:1;background:none;border:0;color:var(--text);outline:none;padding:13px 0;font-size:14px}.input-wrap input:focus-visible{outline:none}.input-wrap input::placeholder{color:var(--faint)}.input-wrap:has(input[aria-invalid=true]){border-color:var(--high)}.input-help{font-size:11px;margin-top:8px}.error{color:var(--high);font-size:12px;margin-top:6px}.form-actions{display:flex;gap:9px;margin-top:16px}.primary-button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:1px solid transparent;border-radius:10px;font-weight:700;font-size:13px;min-height:42px;white-space:nowrap;transition:background .18s,transform .18s,border .18s}.primary-button{background:var(--accent);color:var(--accent-text)}.primary-button:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary-button:active,.secondary-button:active{transform:translateY(1px)}.form-actions .primary-button{flex:1;justify-content:center}.button-arrow{margin-left:auto}.form-actions .primary-button>span:first-child{font-size:17px}.secondary-button{background:var(--surface-2);border-color:var(--border);color:var(--text);font-weight:600}.secondary-button:hover{border-color:var(--accent)}.accent-button{background:var(--accent-dark);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}.examples{border-top:1px solid var(--border);margin-top:19px;padding-top:15px}.examples>span{color:var(--muted);font-size:11px}.example-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.example{padding:6px 10px;background:none;border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--muted);font-weight:550}.example:hover{color:var(--accent);border-color:var(--accent)}.result-heading{justify-content:space-between;gap:12px;margin-bottom:22px}.result-tag{font-size:10px;font-weight:650;border:1px solid var(--border);border-radius:20px;padding:5px 9px;color:var(--muted);white-space:nowrap}.result-tag.is-analyzed{color:var(--risk);border-color:color-mix(in srgb,var(--risk) 35%,transparent);background:color-mix(in srgb,var(--risk) 9%,transparent)}.risk-layout{display:flex;gap:20px;align-items:center;min-height:145px}.gauge-wrap{text-align:center;flex:0 0 142px}.gauge{height:142px;width:142px;border-radius:50%;background:conic-gradient(var(--risk) 0 var(--score),var(--border) var(--score) 100%);display:grid;place-items:center;position:relative;transition:background .2s}.gauge:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}.gauge-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}.gauge-center strong{font-size:42px;letter-spacing:-.055em;line-height:1;font-weight:720;font-variant-numeric:tabular-nums}.gauge-center span{font-size:12px;color:var(--muted);margin-top:5px}.gauge-caption{font-size:11px;color:var(--muted);margin-top:7px}.risk-copy{min-width:0}.risk-copy .risk-label{font-size:19px;font-weight:660;color:var(--risk);letter-spacing:-.03em;line-height:1.2;margin-bottom:9px}.risk-copy p:not(.risk-label){font-size:12px}.signal-count{margin-top:13px;font-weight:650;color:var(--text)!important}.risk-scale{margin-top:24px}.scale-bar{position:relative;height:6px;display:flex;gap:4px}.scale-bar span{height:6px;border-radius:5px;flex:1;opacity:.85}.scale-bar span:nth-child(1){background:var(--low);flex:20}.scale-bar span:nth-child(2){background:var(--review);flex:20}.scale-bar span:nth-child(3){background:var(--elevated);flex:25}.scale-bar span:nth-child(4){background:var(--high);flex:35}.scale-bar i{position:absolute;left:var(--score);top:-3px;transform:translateX(-50%);width:2px;height:12px;background:var(--text);border:1px solid var(--surface);border-radius:1px}.scale-labels{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font-size:10px}.result-area{display:grid;gap:18px;margin-top:18px;animation:fade-in .26s ease-out}.destination,.findings-card,.history-card{padding:23px 24px}.destination-head{display:flex;justify-content:space-between;align-items:center;gap:16px}.destination .eyebrow{margin-bottom:3px}.hostname{overflow-wrap:anywhere;font-size:22px;line-height:1.3}.subtle{font-size:11px;margin-top:4px}.report-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:19px;padding-top:16px;border-top:1px solid var(--border)}.facts>div{display:flex;flex-direction:column;gap:4px;min-width:0}.facts span,.stat span{font-size:11px;color:var(--muted)}.facts strong{font-size:14px;overflow-wrap:anywhere}.findings-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.segmented{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:3px}.segmented button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap;padding:6px 9px;border-radius:6px}.segmented button[aria-pressed=true]{background:var(--surface-2);color:var(--text);box-shadow:0 1px 4px #0002}.finding{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:start;padding:15px 0;border-top:1px solid var(--border)}.finding-symbol{display:grid;place-items:center;border-radius:10px;width:32px;height:32px;font-weight:750;font-size:15px;background:var(--accent-dark);color:var(--accent)}.finding.triggered .finding-symbol{background:color-mix(in srgb,var(--review) 14%,transparent);color:var(--review)}.finding h3{font-size:14px;margin-bottom:4px}.finding .detail{color:var(--text);font-size:12px;font-weight:500;margin-bottom:3px}.finding .explanation{font-size:12px;line-height:1.5}.finding .points{font-size:12px;font-weight:650;white-space:nowrap;color:var(--muted);padding-top:5px}.finding.triggered .points{color:var(--review)}.no-findings{background:var(--accent-dark);border-radius:11px;padding:15px;color:var(--text)}.no-findings strong{display:block;color:var(--accent);margin-bottom:4px}.no-findings p{font-size:12px}.empty-state{margin-top:18px;border:1px dashed var(--border);border-radius:16px;padding:22px;display:flex;align-items:center;gap:16px}.empty-icon{width:43px;height:43px;border-radius:13px;background:var(--surface);color:var(--accent);display:grid;place-items:center;font-size:28px;flex-shrink:0}.empty-state p{font-size:12px;margin-top:4px}.disclaimer{font-size:12px;color:var(--muted);margin-top:18px}.disclaimer b{color:var(--text)}.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{padding:19px;display:flex;flex-direction:column;gap:9px}.stat strong{font-size:31px;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.history-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--border)}.history-row strong{overflow-wrap:anywhere;display:block}.history-row small{color:var(--muted);font-size:11px}.history-row .history-risk{font-size:11px;font-weight:600;padding:4px 8px;border:1px solid var(--border);border-radius:10px}.history-row button{font-size:12px;min-height:33px;padding:6px 9px}.history-empty{padding:27px 0;text-align:center;color:var(--muted)}.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.guide-card,.guide-limits{padding:24px}.guide-card p,.guide-limits p{margin-top:11px;font-size:14px}.guide-limits{margin-top:18px}.guide-limits .primary-button{margin-top:18px}footer{padding:18px 0 27px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}.toast{position:fixed;right:24px;bottom:25px;background:var(--surface);border:1px solid var(--accent);color:var(--text);padding:12px 18px;border-radius:11px;z-index:20;box-shadow:var(--shadow);max-width:calc(100vw - 48px);animation:fade-in .2s ease-out}@keyframes fade-in{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:1120px){.app{grid-template-columns:204px minmax(0,1fr)}.main{padding:0 25px}.scanner-grid{gap:14px}.risk-layout{gap:13px}.gauge-wrap{flex-basis:118px}.gauge{width:118px;height:118px}.gauge-center strong{font-size:35px}.input-card,.result-card{padding:20px}.risk-copy .risk-label{font-size:17px}.head-decoration{display:none}}
+@media(max-width:850px){.app{display:block}.sidebar{height:auto;position:relative;border-right:0;border-bottom:1px solid var(--border);padding:13px 18px 11px}.brand{padding:0 0 12px}.brand-mark{width:35px;height:35px}.brand strong{font-size:20px}.brand small{display:none}.nav{flex-direction:row;overflow-x:auto;gap:7px}.nav-link{padding:8px 11px;white-space:nowrap;font-size:12px;gap:5px}.nav-symbol{font-size:17px;width:17px}.side-bottom{display:none}.main{padding:0 20px}.topbar{height:57px}.view{padding-top:22px}.page-head{min-height:auto;margin-bottom:22px}.scanner-grid{grid-template-columns:1fr 1fr}.risk-layout{flex-direction:column;text-align:center;gap:9px}.gauge-wrap{flex-basis:auto}.risk-copy .risk-label{margin-bottom:5px}.signal-count{margin-top:8px}.card-heading{margin-bottom:17px}.risk-scale{margin-top:16px}.guide-card,.guide-limits{padding:19px}}
+@media(max-width:620px){.main{padding:0 14px}.sidebar{padding:12px 14px}.nav-link{font-size:11px;padding:8px 9px}.nav-symbol{display:none}.nav-count{padding:0 5px}.topbar{height:50px}.crumb{font-size:11px;gap:6px}.local-indicator{display:none}.view{padding-top:20px}.page-head p:last-child{font-size:13px;margin-top:9px}.page-head{margin-bottom:17px}.eyebrow{font-size:9px;margin-bottom:6px}.scanner-grid,.guide-grid{grid-template-columns:1fr;gap:13px}.input-card,.result-card,.destination,.findings-card,.history-card{padding:17px}.risk-layout{flex-direction:row;align-items:center;text-align:left;gap:16px}.gauge-wrap{flex-basis:116px}.gauge{width:116px;height:116px}.risk-copy .risk-label{font-size:17px}.destination-head,.findings-head{align-items:flex-start;flex-direction:column}.report-actions{justify-content:flex-start}.report-actions button{font-size:11px;min-height:37px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hostname{font-size:19px}.facts strong{font-size:12px}.finding{grid-template-columns:30px minmax(0,1fr) auto;gap:9px}.finding-symbol{width:27px;height:27px}.finding h3{font-size:13px}.finding .detail,.finding .explanation{font-size:11px}.finding .points{font-size:11px}.stats-grid{gap:8px}.stat{padding:11px}.stat span{font-size:10px}.stat strong{font-size:24px}.history-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.history-row button{grid-column:2}.history-row .history-risk{grid-column:2;grid-row:1}.history-row strong{font-size:12px}.empty-state{padding:15px}.empty-state h3{font-size:13px}.empty-state p{font-size:11px}footer{flex-direction:column;gap:5px}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span></div><div><strong>LinkLens<span>.</span></strong><small>URL inspection</small></div></div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="scan" aria-current="page"><span class="nav-symbol" aria-hidden="true">⌕</span> URL scanner</button>
+        <button class="nav-link" data-view="history"><span class="nav-symbol" aria-hidden="true">↺</span> Scan history <span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-link" data-view="guide"><span class="nav-symbol" aria-hidden="true">ⓘ</span> How it works</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="privacy-note"><span class="status-dot"></span><div><strong>Private by design</strong><p>Analysis stays in your browser. No links are opened or sent anywhere.</p></div></div>
+        <div class="version">LinkLens · v1.0</div>
+      </div>
+    </aside>
+    <main id="main" class="main">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="breadcrumb">URL scanner</b></div><div class="top-actions"><span class="local-indicator"><span class="status-dot"></span> Local analysis</span><button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">☼</button></div></header>
+      <section id="view-scan" class="view">
+        <div class="page-head"><div><p class="eyebrow">LINK INSPECTION</p><h1>Look before you click<span>.</span></h1><p>Inspect a URL for suspicious patterns and understand what each signal means.</p></div><div class="head-decoration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core"></div></div></div>
+        <div class="scanner-grid">
+          <section class="card input-card" aria-labelledby="scan-title">
+            <div class="card-heading"><div class="section-icon">⌕</div><div><h2 id="scan-title">Inspect a URL</h2><p>Paste a full web address or hostname.</p></div></div>
+            <form id="scan-form" novalidate>
+              <label for="url-input">URL to analyze</label>
+              <div class="input-wrap"><span aria-hidden="true">↗</span><input id="url-input" name="url" type="text" inputmode="url" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="4096" placeholder="https://example.test" aria-describedby="input-help input-error"></div>
+              <p id="input-help" class="input-help">Only HTTP and HTTPS URLs are supported. We never visit the address.</p>
+              <p id="input-error" class="error" role="alert" hidden></p>
+              <div class="form-actions"><button class="primary-button" type="submit"><span aria-hidden="true">◎</span> Analyze URL <span class="button-arrow" aria-hidden="true">→</span></button><button class="secondary-button" id="clear-input" type="button">Clear</button></div>
+            </form>
+            <div class="examples"><span>Try a synthetic example</span><div class="example-row"><button class="example" data-example="simple">Simple URL</button><button class="example" data-example="review">Review needed</button><button class="example" data-example="elevated">Elevated risk</button></div></div>
+          </section>
+          <section class="card result-card" aria-labelledby="result-title">
+            <div class="card-heading result-heading"><div><h2 id="result-title">Risk overview</h2><p id="result-subtitle">Run a local inspection to see the result.</p></div><span class="result-tag" id="result-tag">Ready</span></div>
+            <div class="risk-layout"><div class="gauge-wrap"><div class="gauge" id="gauge" role="img" aria-label="No score yet"><div class="gauge-center"><strong id="score-number">—</strong><span>/ 100</span></div></div><div class="gauge-caption">Indicator score</div></div><div class="risk-copy"><p class="risk-label" id="risk-label">Awaiting analysis</p><p id="risk-advice">The score reflects the URL's structure, not its actual reputation or safety.</p><p class="signal-count" id="signal-count">13 checks available</p></div></div>
+            <div class="risk-scale" aria-label="Risk scale: 0–19 few indicators, 20–39 review, 40–64 elevated, 65–100 high"><div class="scale-bar"><span></span><span></span><span></span><span></span><i id="scale-marker" hidden></i></div><div class="scale-labels"><span>Few</span><span>Review</span><span>Elevated</span><span>High</span></div></div>
+          </section>
+        </div>
+        <div class="result-area" id="result-area" hidden>
+          <section class="card destination" aria-labelledby="destination-title">
+            <div class="destination-head"><div><p class="eyebrow">PARSED DESTINATION</p><h2 id="destination-title" class="hostname">—</h2><p id="assumption-note" class="subtle"></p></div><div class="report-actions"><button class="secondary-button" id="copy-report" type="button">Copy summary</button><button class="secondary-button accent-button" id="download-report" type="button">↓ JSON report</button></div></div>
+            <div class="facts"><div><span>Protocol</span><strong id="fact-protocol">—</strong></div><div><span>Address type</span><strong id="fact-type">—</strong></div><div><span>Port</span><strong id="fact-port">—</strong></div><div><span>Query parameters</span><strong id="fact-query">—</strong></div></div>
+          </section>
+          <section class="card findings-card" aria-labelledby="findings-title">
+            <div class="findings-head"><div><h2 id="findings-title">Inspection findings</h2><p id="findings-subtitle">What affected the score, and why.</p></div><div class="segmented" role="group" aria-label="Filter findings"><button id="show-signals" type="button" aria-pressed="true">Signals</button><button id="show-all" type="button" aria-pressed="false">All checks</button></div></div>
+            <div id="findings" class="findings"></div>
+          </section>
+        </div>
+        <div class="empty-state" id="empty-state"><div class="empty-icon" aria-hidden="true">⌕</div><div><h3>See the details behind every score</h3><p>Inspect a link or choose one of the safe synthetic examples above. You'll see the parsed destination, relevant signals, and practical next steps.</p></div></div>
+        <p class="disclaimer"><b>Important:</b> This is a local heuristic tool, not a live reputation service or proof that a link is safe or malicious. Always verify unfamiliar links independently.</p>
+      </section>
+      <section id="view-history" class="view" hidden>
+        <div class="page-head compact"><div><p class="eyebrow">SESSION ACTIVITY</p><h1>Scan history<span>.</span></h1><p>Review analyses performed during this session. Full URLs and credentials are not saved.</p></div></div>
+        <div class="stats-grid"><div class="card stat"><span>Total scans</span><strong id="hist-total">0</strong></div><div class="card stat"><span>Elevated or high</span><strong id="hist-elevated">0</strong></div><div class="card stat"><span>Average score</span><strong id="hist-average">—</strong></div></div>
+        <section class="card history-card"><div class="findings-head"><div><h2>Recent inspections</h2><p>Session only · cleared when you close or reload the page.</p></div><button class="secondary-button" id="clear-history" type="button">Clear history</button></div><div id="history-list"></div></section>
+      </section>
+      <section id="view-guide" class="view" hidden>
+        <div class="page-head compact"><div><p class="eyebrow">ABOUT LINKLENS</p><h1>How it works<span>.</span></h1><p>Understand what the analyzer checks and where its limitations are.</p></div></div>
+        <div class="guide-grid"><article class="card guide-card"><h2>01 · Parse the destination</h2><p>LinkLens uses the browser's URL parser to identify the actual hostname, protocol and port. It does not open or navigate to the URL.</p></article><article class="card guide-card"><h2>02 · Inspect local signals</h2><p>Thirteen transparent rules check URL structure, including numeric destinations, embedded user information, unencrypted HTTP and unusual formatting.</p></article><article class="card guide-card"><h2>03 · Explain the score</h2><p>Triggered signals add weighted points, capped at 100. The score is not a probability and does not determine whether a site is malicious.</p></article><article class="card guide-card"><h2>04 · Verify independently</h2><p>Use a trusted source for the destination, confirm the sender through a known channel, and avoid submitting sensitive information to unfamiliar pages.</p></article></div>
+        <section class="card guide-limits"><h2>What this tool does not do</h2><p>It does not query DNS or domain age, inspect certificates, check redirects, fetch webpages, consult threat-intelligence feeds, or identify live malware. A malicious URL may have no visible structural indicators. A legitimate URL may have many.</p><p>Reports contain the hostname and structural metadata, not credentials, path contents, query values or the full entered URL. Your session history stays in memory and can be cleared at any time.</p><button class="primary-button" data-view="scan">Back to scanner →</button></section>
+      </section>
+      <footer><span>LinkLens • Local URL analysis</span><span>Built for learning and awareness.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script>(() => {
+'use strict';
+// LinkLens: deterministic, local-only URL inspection. No network requests.
+const MAX_URL_LENGTH = 4096;
+const ANALYSIS_VERSION = '1.0.0';
+const RISK_LEVELS = Object.freeze([
+  { max: 19, id: 'low', label: 'Few indicators', advice: 'Check the destination independently. A low score does not prove a link is safe.' },
+  { max: 39, id: 'review', label: 'Review recommended', advice: 'Pause before opening the link. Verify the sender and destination through a trusted channel.' },
+  { max: 64, id: 'elevated', label: 'Elevated indicators', advice: 'Do not enter credentials or payment details. Verify the destination using an independently known address.' },
+  { max: 100, id: 'high', label: 'High indicators', advice: 'Avoid opening the link. If it came from a workplace message, report it through your approved security process.' }
+]);
+
+const failure = (code, error) => ({ ok: false, code, error });
+const isIPv4 = host => /^(?:\d{1,3}\.){3}\d{1,3}$/.test(host);
+const isIPv6 = host => host.startsWith('[') && host.endsWith(']');
+const safeDecode = text => { try { return decodeURIComponent(text); } catch { return text; } };
+
+function analyzeUrl(input) {
+  if (typeof input !== 'string') return failure('TYPE', 'Enter a URL as text.');
+  const raw = input.trim();
+  if (!raw) return failure('EMPTY', 'Paste or enter a URL to analyze.');
+  if (raw.length > MAX_URL_LENGTH) return failure('LENGTH', 'This URL is too long. The limit is 4,096 characters.');
+  if (/[\u0000-\u0020\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/u.test(raw)) {
+    return failure('WHITESPACE', 'URLs cannot contain spaces, control characters, or invisible formatting characters.');
+  }
+
+  const explicit = raw.match(/^([a-z][a-z\d+.-]*):\/\//i);
+  const hostWithPort = /^(?:localhost|[\w.-]+\.[\w.-]+):\d{1,5}(?:[/?#]|$)/i.test(raw);
+  const otherScheme = /^[a-z][a-z\d+.-]*:/i.test(raw) && !explicit && !hostWithPort;
+  if (otherScheme || (explicit && !/^https?$/i.test(explicit[1]))) {
+    return failure('SCHEME', 'Only HTTP and HTTPS web URLs are supported.');
+  }
+  if (raw.startsWith('//')) return failure('SCHEME', 'Enter a full URL or a hostname without leading slashes.');
+  const assumedScheme = !explicit;
+  const candidate = assumedScheme ? 'https://' + raw : raw;
+  let url;
+  try { url = new URL(candidate); } catch { return failure('INVALID', 'That does not look like a valid web URL. Check the hostname and port.'); }
+  if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) return failure('INVALID', 'Enter a valid HTTP or HTTPS destination.');
+  const host = url.hostname.toLowerCase();
+  const plainHost = host.replace(/\.$/, '');
+  const numeric = isIPv4(plainHost) || isIPv6(plainHost);
+  const local = !numeric && (plainHost === 'localhost' || !plainHost.includes('.') || plainHost.endsWith('.local'));
+  if (assumedScheme && local && plainHost !== 'localhost' && !plainHost.endsWith('.local')) {
+    return failure('HOSTNAME', 'Enter a full hostname, such as example.test, or include http:// or https:// for an internal hostname.');
+  }
+
+  const authority = candidate.replace(/^https?:\/\//i, '').split(/[/?#\\]/)[0];
+  const rawHost = authority.slice(authority.lastIndexOf('@') + 1);
+  const unicodeHost = /[^\x00-\x7f]/u.test(rawHost) || plainHost.split('.').some(label => label.startsWith('xn--'));
+  const labels = numeric ? [] : plainHost.split('.').filter(Boolean);
+  const hyphens = (plainHost.match(/-/g) || []).length;
+  const queryCount = Array.from(url.searchParams.keys()).length;
+  const encodedCount = (raw.match(/%[\da-f]{2}/gi) || []).length;
+  const actionWords = /(?:^|[./_\-])(?:login|logon|verify|verification|password|reset|signin|account|secure|update|confirm|claim)(?=$|[./_\-])/i;
+  const actionTerm = actionWords.test(plainHost) || actionWords.test(safeDecode(url.pathname));
+  const checks = [];
+  const add = (id, title, triggered, points, explanation, detail) => checks.push({
+    id, title, triggered: Boolean(triggered), weight: points,
+    points: triggered ? points : 0, explanation, detail: triggered ? detail : 'Not detected'
+  });
+
+  add('http', 'Unencrypted HTTP', url.protocol === 'http:', 12,
+    'HTTP does not encrypt traffic. HTTPS is preferable, but even HTTPS sites can be malicious.', 'The URL uses HTTP.');
+  add('ip', 'Direct IP address', numeric, 22,
+    'A numeric destination can make it harder to recognize the organization behind a link. Legitimate internal systems also use IP addresses.', 'The destination is an IP address, not a named domain.');
+  add('userinfo', 'Embedded user information', Boolean(url.username || url.password || authority.includes('@')), 30,
+    'User-information syntax can make the real destination less obvious. Credentials are never included in this report.', 'User-information syntax is present; its contents are hidden.');
+  add('idn', 'Internationalized hostname', unicodeHost, 16,
+    'Unicode and punycode are useful for multilingual domains, but similar-looking characters can require extra scrutiny.', 'Unicode or punycode encoding is present in the hostname.');
+  add('port', 'Non-default port', Boolean(url.port), 10,
+    'Uncommon ports are legitimate in many systems but may deserve additional verification.', 'Port ' + (url.port || '') + ' is explicitly non-default.');
+  add('depth', 'Many hostname labels', labels.length >= 5, 8,
+    'A long chain of labels can make the actual destination harder to read. This is not a registrable-domain check.', labels.length + ' dot-separated hostname labels.');
+  add('host_length', 'Long hostname', plainHost.length > 50, 8,
+    'Unusually long hostnames can make destination review more difficult.', plainHost.length + ' characters in the hostname.');
+  add('hyphens', 'Many hyphens in hostname', !numeric && hyphens >= 3, 7,
+    'Hyphens are common in legitimate domains; several in one host are a weak indicator worth checking.', hyphens + ' hyphens in the hostname.');
+  add('action_words', 'Account or verification wording', actionTerm, 6,
+    'Account, login and verification words are common in both legitimate and deceptive links. Treat this only as a weak signal.', 'Account-related wording was detected in the hostname or path.');
+  add('encoding', 'Multiple encoded characters', encodedCount >= 4, 7,
+    'Encoded characters can reduce readability, although encoding is also normal for legitimate URLs.', encodedCount + ' percent-encoded sequences.');
+  add('query', 'Many query parameters', queryCount >= 6, 5,
+    'Long sets of parameters can obscure a URL. Parameter values are not recorded.', queryCount + ' query parameters; values hidden.');
+  add('slash', 'Ambiguous slash syntax', raw.includes('\\'), 12,
+    'Browsers may normalize backslashes when parsing web URLs. Inspect the actual parsed destination carefully.', 'A backslash occurs in the supplied URL.');
+  add('local', 'Internal or single-label host', local, 8,
+    'Internal hostnames are not independently identifiable as public domains. Confirm they belong to your own environment.', 'A local or single-label hostname was parsed.');
+
+  const score = Math.min(100, checks.reduce((sum, check) => sum + check.points, 0));
+  const risk = RISK_LEVELS.find(level => score <= level.max);
+  return {
+    ok: true, version: ANALYSIS_VERSION, score,
+    risk: risk.id, label: risk.label, advice: risk.advice, assumedScheme,
+    hostname: host, protocol: url.protocol.slice(0, -1).toUpperCase(),
+    port: url.port ? Number(url.port) : (url.protocol === 'https:' ? 443 : 80),
+    addressType: numeric ? (isIPv6(plainHost) ? 'IPv6 address' : 'IPv4 address') : local ? 'Internal hostname' : 'Named hostname',
+    pathLength: url.pathname.length, queryCount, hasFragment: Boolean(url.hash),
+    flags: checks.filter(check => check.triggered).length, checks
+  };
+}
+
+function createReport(result, timestamp = new Date().toISOString()) {
+  if (!result?.ok) throw new Error('A completed analysis is required.');
+  // The result deliberately does not include original input, paths, credentials or query values.
+  return {
+    product: 'LinkLens', version: ANALYSIS_VERSION, scannedAt: timestamp,
+    scope: 'Offline URL-structure heuristics (not a verdict, reputation check, or website scan)',
+    result: { ...result, checks: result.checks.map(check => ({ ...check })) }
+  };
+}
+
+function reportText(result) {
+  if (!result?.ok) throw new Error('A completed analysis is required.');
+  return [
+    'LinkLens — URL structure report', 'Destination: ' + result.hostname,
+    'Protocol: ' + result.protocol, 'Risk indicators: ' + result.score + '/100 (' + result.label + ')',
+    'Signals: ' + result.flags + '/' + result.checks.length,
+    ...result.checks.filter(check => check.triggered).map(check => '- ' + check.title + ' (+' + check.points + '): ' + check.detail),
+    '', 'Recommendation: ' + result.advice,
+    'Note: this is a local heuristic assessment, not proof of safety or maliciousness.'
+  ].join('\n');
+}
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const history = [];
+let current = null;
+let filter = 'signals';
+let toastTimer;
+const examples = Object.freeze({
+  simple: 'https://example.test',
+  review: 'http://account-check-login.example.test:8080/verify',
+  elevated: 'http://192.0.2.10:8080/verify'
+});
+const make = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const set = (id, value) => { $(id).textContent = value; };
+function notify(message) {
+  clearTimeout(toastTimer);
+  set('toast', message);
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3400);
+}
+function showError(message = '') {
+  set('input-error', message);
+  $('input-error').hidden = !message;
+  $('url-input').setAttribute('aria-invalid', String(Boolean(message)));
+}
+function resetResult() {
+  current = null;
+  root.style.setProperty('--score', '0%');
+  root.style.setProperty('--risk', 'var(--low)');
+  set('score-number', '—');
+  set('risk-label', 'Awaiting analysis');
+  set('risk-advice', 'The score reflects the URL’s structure, not its actual reputation or safety.');
+  set('signal-count', '13 checks available');
+  set('result-tag', 'Ready');
+  $('result-tag').classList.remove('is-analyzed');
+  set('result-subtitle', 'Run a local inspection to see the result.');
+  $('gauge').setAttribute('aria-label', 'No score yet');
+  $('scale-marker').hidden = true;
+  $('result-area').hidden = true;
+  $('empty-state').hidden = false;
+  $('findings').replaceChildren();
+  set('destination-title', '—');
+}
+function renderFindings() {
+  if (!current) return;
+  const checks = filter === 'all' ? current.result.checks : current.result.checks.filter(c => c.triggered);
+  const list = $('findings');
+  list.replaceChildren();
+  $('show-signals').setAttribute('aria-pressed', String(filter === 'signals'));
+  $('show-all').setAttribute('aria-pressed', String(filter === 'all'));
+  set('findings-subtitle', filter === 'all' ? 'All 13 rules and their individual contributions.' : 'What affected the score, and why.');
+  if (!checks.length) {
+    const box = make('div', 'no-findings');
+    box.append(make('strong', '', 'No structural indicators detected'), make('p', '', 'This does not establish that the destination is safe. Verify unfamiliar links independently.'));
+    list.append(box);
+    return;
+  }
+  for (const check of checks) {
+    const row = make('article', 'finding' + (check.triggered ? ' triggered' : ''));
+    const symbol = make('span', 'finding-symbol', check.triggered ? '!' : '✓');
+    symbol.setAttribute('aria-hidden', 'true');
+    const body = make('div');
+    body.append(make('h3', '', check.title), make('p', 'detail', check.detail), make('p', 'explanation', check.explanation));
+    row.append(symbol, body, make('span', 'points', check.triggered ? '+' + check.points + ' pts' : '0 pts'));
+    list.append(row);
+  }
+}
+function showResult(report, restored = false) {
+  current = report;
+  const result = report.result;
+  root.style.setProperty('--score', result.score + '%');
+  root.style.setProperty('--risk', 'var(--' + result.risk + ')');
+  set('score-number', result.score);
+  set('risk-label', result.label);
+  set('risk-advice', result.advice);
+  set('signal-count', result.flags + ' of ' + result.checks.length + ' checks triggered');
+  set('result-tag', 'Analyzed');
+  $('result-tag').classList.add('is-analyzed');
+  set('result-subtitle', restored ? 'Restored from session history.' : 'Local inspection complete.');
+  $('gauge').setAttribute('aria-label', result.score + ' out of 100. ' + result.label);
+  $('scale-marker').hidden = false;
+  $('scale-marker').style.left = result.score + '%';
+  set('destination-title', result.hostname);
+  set('assumption-note', result.assumedScheme ? 'HTTPS was assumed because no scheme was supplied.' : 'Parsed from the URL you supplied.');
+  set('fact-protocol', result.protocol);
+  set('fact-type', result.addressType);
+  set('fact-port', result.port);
+  set('fact-query', result.queryCount);
+  filter = 'signals';
+  renderFindings();
+  $('result-area').hidden = false;
+  $('empty-state').hidden = true;
+}
+function runScan() {
+  const result = analyzeUrl($('url-input').value);
+  if (!result.ok) {
+    resetResult();
+    showError(result.error);
+    $('url-input').focus();
+    return;
+  }
+  showError();
+  const report = createReport(result);
+  history.unshift(report);
+  if (history.length > 50) history.pop();
+  showResult(report);
+  updateHistory();
+}
+function updateHistory() {
+  set('hist-total', history.length);
+  set('nav-count', history.length);
+  set('hist-elevated', history.filter(r => r.result.score >= 40).length);
+  set('hist-average', history.length ? Math.round(history.reduce((sum, r) => sum + r.result.score, 0) / history.length) : '—');
+  $('clear-history').disabled = history.length === 0;
+  const list = $('history-list');
+  list.replaceChildren();
+  if (!history.length) {
+    const empty = make('div', 'empty-state');
+    const copy = make('div');
+    copy.append(make('h3', '', 'No inspections yet'), make('p', '', 'Your local analyses will appear here until you reload or close this page.'));
+    empty.append(copy);
+    list.append(empty);
+  } else {
+    for (const report of history) {
+      const result = report.result;
+      const row = make('div', 'history-row');
+      const info = make('div');
+      info.append(make('strong', '', result.hostname), make('small', '', new Date(report.scannedAt).toLocaleString()));
+      const badge = make('span', 'history-risk', result.score + '/100 · ' + result.label);
+      badge.style.color = 'var(--' + result.risk + ')';
+      const open = make('button', 'secondary-button', 'View');
+      open.type = 'button';
+      open.addEventListener('click', () => {
+        $('url-input').value = '';
+        showError();
+        showResult(report, true);
+        showView('scan');
+      });
+      row.append(info, badge, open);
+      list.append(row);
+    }
+  }
+}
+function showView(view) {
+  const titles = { scan: 'URL scanner', history: 'Scan history', guide: 'How it works' };
+  if (!Object.hasOwn(titles, view)) return;
+  for (const key of Object.keys(titles)) $('view-' + key).hidden = key !== view;
+  for (const link of document.querySelectorAll('.nav-link')) {
+    const active = link.dataset.view === view;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  set('breadcrumb', titles[view]);
+  if (view === 'history') updateHistory();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+async function copySummary() {
+  if (!current) return;
+  const text = reportText(current.result);
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    notify('Summary copied to clipboard.');
+  } catch {
+    const temp = make('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly', '');
+    temp.style.cssText = 'position:fixed;left:-10000px;top:0';
+    document.body.append(temp);
+    temp.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    temp.remove();
+    $('copy-report').focus();
+    notify(copied ? 'Summary copied to clipboard.' : 'Clipboard unavailable. Download the JSON report instead.');
+  }
+}
+function downloadReport() {
+  if (!current) return;
+  const blob = new Blob([JSON.stringify(current, null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const anchor = make('a');
+  anchor.href = url;
+  anchor.download = 'linklens-report.json';
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notify('Report download requested.');
+}
+$('scan-form').addEventListener('submit', event => { event.preventDefault(); runScan(); });
+$('url-input').addEventListener('input', () => { showError(); if (current) resetResult(); });
+$('clear-input').addEventListener('click', () => { $('url-input').value = ''; showError(); resetResult(); $('url-input').focus(); });
+for (const button of document.querySelectorAll('[data-example]')) {
+  button.addEventListener('click', () => { $('url-input').value = examples[button.dataset.example]; runScan(); });
+}
+for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => showView(button.dataset.view));
+$('show-signals').addEventListener('click', () => { filter = 'signals'; renderFindings(); });
+$('show-all').addEventListener('click', () => { filter = 'all'; renderFindings(); });
+$('clear-history').addEventListener('click', () => { history.length = 0; updateHistory(); notify('Session history cleared.'); });
+$('copy-report').addEventListener('click', copySummary);
+$('download-report').addEventListener('click', downloadReport);
+$('theme-toggle').addEventListener('click', () => {
+  const light = root.dataset.theme !== 'light';
+  root.dataset.theme = light ? 'light' : 'dark';
+  set('theme-toggle', light ? '☾' : '☼');
+  $('theme-toggle').setAttribute('aria-label', 'Switch to ' + (light ? 'dark' : 'light') + ' theme');
+});
+updateHistory();
+
+})();</script>
+</body>
+</html>
