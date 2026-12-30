@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="dark light">
+  <title>LinkLens — Look before you click</title>
+  <style>/*__STYLES__*/</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span></div><div><strong>LinkLens<span>.</span></strong><small>URL inspection</small></div></div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="scan" aria-current="page"><span class="nav-symbol" aria-hidden="true">⌕</span> URL scanner</button>
+        <button class="nav-link" data-view="history"><span class="nav-symbol" aria-hidden="true">↺</span> Scan history <span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-link" data-view="guide"><span class="nav-symbol" aria-hidden="true">ⓘ</span> How it works</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="privacy-note"><span class="status-dot"></span><div><strong>Private by design</strong><p>Analysis stays in your browser. No links are opened or sent anywhere.</p></div></div>
+        <div class="version">LinkLens · v1.0</div>
+      </div>
+    </aside>
+    <main id="main" class="main">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="breadcrumb">URL scanner</b></div><div class="top-actions"><span class="local-indicator"><span class="status-dot"></span> Local analysis</span><button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">☼</button></div></header>
+      <section id="view-scan" class="view">
+        <div class="page-head"><div><p class="eyebrow">LINK INSPECTION</p><h1>Look before you click<span>.</span></h1><p>Inspect a URL for suspicious patterns and understand what each signal means.</p></div><div class="head-decoration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core"></div></div></div>
+        <div class="scanner-grid">
+          <section class="card input-card" aria-labelledby="scan-title">
+            <div class="card-heading"><div class="section-icon">⌕</div><div><h2 id="scan-title">Inspect a URL</h2><p>Paste a full web address or hostname.</p></div></div>
+            <form id="scan-form" novalidate>
+              <label for="url-input">URL to analyze</label>
+              <div class="input-wrap"><span aria-hidden="true">↗</span><input id="url-input" name="url" type="text" inputmode="url" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="4096" placeholder="https://example.test" aria-describedby="input-help input-error"></div>
+              <p id="input-help" class="input-help">Only HTTP and HTTPS URLs are supported. We never visit the address.</p>
+              <p id="input-error" class="error" role="alert" hidden></p>
+              <div class="form-actions"><button class="primary-button" type="submit"><span aria-hidden="true">◎</span> Analyze URL <span class="button-arrow" aria-hidden="true">→</span></button><button class="secondary-button" id="clear-input" type="button">Clear</button></div>
+            </form>
+            <div class="examples"><span>Try a synthetic example</span><div class="example-row"><button class="example" data-example="simple">Simple URL</button><button class="example" data-example="review">Review needed</button><button class="example" data-example="elevated">Elevated risk</button></div></div>
+          </section>
+          <section class="card result-card" aria-labelledby="result-title">
+            <div class="card-heading result-heading"><div><h2 id="result-title">Risk overview</h2><p id="result-subtitle">Run a local inspection to see the result.</p></div><span class="result-tag" id="result-tag">Ready</span></div>
+            <div class="risk-layout"><div class="gauge-wrap"><div class="gauge" id="gauge" role="img" aria-label="No score yet"><div class="gauge-center"><strong id="score-number">—</strong><span>/ 100</span></div></div><div class="gauge-caption">Indicator score</div></div><div class="risk-copy"><p class="risk-label" id="risk-label">Awaiting analysis</p><p id="risk-advice">The score reflects the URL's structure, not its actual reputation or safety.</p><p class="signal-count" id="signal-count">13 checks available</p></div></div>
+            <div class="risk-scale" aria-label="Risk scale: 0–19 few indicators, 20–39 review, 40–64 elevated, 65–100 high"><div class="scale-bar"><span></span><span></span><span></span><span></span><i id="scale-marker" hidden></i></div><div class="scale-labels"><span>Few</span><span>Review</span><span>Elevated</span><span>High</span></div></div>
+          </section>
+        </div>
+        <div class="result-area" id="result-area" hidden>
+          <section class="card destination" aria-labelledby="destination-title">
+            <div class="destination-head"><div><p class="eyebrow">PARSED DESTINATION</p><h2 id="destination-title" class="hostname">—</h2><p id="assumption-note" class="subtle"></p></div><div class="report-actions"><button class="secondary-button" id="copy-report" type="button">Copy summary</button><button class="secondary-button accent-button" id="download-report" type="button">↓ JSON report</button></div></div>
+            <div class="facts"><div><span>Protocol</span><strong id="fact-protocol">—</strong></div><div><span>Address type</span><strong id="fact-type">—</strong></div><div><span>Port</span><strong id="fact-port">—</strong></div><div><span>Query parameters</span><strong id="fact-query">—</strong></div></div>
+          </section>
+          <section class="card findings-card" aria-labelledby="findings-title">
+            <div class="findings-head"><div><h2 id="findings-title">Inspection findings</h2><p id="findings-subtitle">What affected the score, and why.</p></div><div class="segmented" role="group" aria-label="Filter findings"><button id="show-signals" type="button" aria-pressed="true">Signals</button><button id="show-all" type="button" aria-pressed="false">All checks</button></div></div>
+            <div id="findings" class="findings"></div>
+          </section>
+        </div>
+        <div class="empty-state" id="empty-state"><div class="empty-icon" aria-hidden="true">⌕</div><div><h3>See the details behind every score</h3><p>Inspect a link or choose one of the safe synthetic examples above. You'll see the parsed destination, relevant signals, and practical next steps.</p></div></div>
+        <p class="disclaimer"><b>Important:</b> This is a local heuristic tool, not a live reputation service or proof that a link is safe or malicious. Always verify unfamiliar links independently.</p>
+      </section>
+      <section id="view-history" class="view" hidden>
+        <div class="page-head compact"><div><p class="eyebrow">SESSION ACTIVITY</p><h1>Scan history<span>.</span></h1><p>Review analyses performed during this session. Full URLs and credentials are not saved.</p></div></div>
+        <div class="stats-grid"><div class="card stat"><span>Total scans</span><strong id="hist-total">0</strong></div><div class="card stat"><span>Elevated or high</span><strong id="hist-elevated">0</strong></div><div class="card stat"><span>Average score</span><strong id="hist-average">—</strong></div></div>
+        <section class="card history-card"><div class="findings-head"><div><h2>Recent inspections</h2><p>Session only · cleared when you close or reload the page.</p></div><button class="secondary-button" id="clear-history" type="button">Clear history</button></div><div id="history-list"></div></section>
+      </section>
+      <section id="view-guide" class="view" hidden>
+        <div class="page-head compact"><div><p class="eyebrow">ABOUT LINKLENS</p><h1>How it works<span>.</span></h1><p>Understand what the analyzer checks and where its limitations are.</p></div></div>
+        <div class="guide-grid"><article class="card guide-card"><h2>01 · Parse the destination</h2><p>LinkLens uses the browser's URL parser to identify the actual hostname, protocol and port. It does not open or navigate to the URL.</p></article><article class="card guide-card"><h2>02 · Inspect local signals</h2><p>Thirteen transparent rules check URL structure, including numeric destinations, embedded user information, unencrypted HTTP and unusual formatting.</p></article><article class="card guide-card"><h2>03 · Explain the score</h2><p>Triggered signals add weighted points, capped at 100. The score is not a probability and does not determine whether a site is malicious.</p></article><article class="card guide-card"><h2>04 · Verify independently</h2><p>Use a trusted source for the destination, confirm the sender through a known channel, and avoid submitting sensitive information to unfamiliar pages.</p></article></div>
+        <section class="card guide-limits"><h2>What this tool does not do</h2><p>It does not query DNS or domain age, inspect certificates, check redirects, fetch webpages, consult threat-intelligence feeds, or identify live malware. A malicious URL may have no visible structural indicators. A legitimate URL may have many.</p><p>Reports contain the hostname and structural metadata, not credentials, path contents, query values or the full entered URL. Your session history stays in memory and can be cleared at any time.</p><button class="primary-button" data-view="scan">Back to scanner →</button></section>
+      </section>
+      <footer><span>LinkLens • Local URL analysis</span><span>Built for learning and awareness.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script>/*__SCRIPTS__*/</script>
+</body>
+</html>
